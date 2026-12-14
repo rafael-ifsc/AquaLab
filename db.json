@@ -1,0 +1,278 @@
+{
+  "usuarios": [
+    {
+      "id": "1",
+      "nome": "Rafael Silva",
+      "email": "rafael@aqualab.sc.gov.br",
+      "senha": "123456",
+      "atuacao": "Engenheiro Sanitarista e Ambiental",
+      "orgao": "UFSC - Laboratório LIMA"
+    }
+  ],
+  "pontos_coleta": [
+    {
+      "id": "1",
+      "nome": "Ponto 1 - Horto da Botânica (Córrego Carvoeira)",
+      "tipo": "bruta",
+      "local": "Campus Trindade UFSC - Entrada do Córrego Carvoeira (UTM E 744.245,94 / N 6.944.464,32)"
+    },
+    {
+      "id": "2",
+      "nome": "Ponto 2 - Encontro Córrego Serrinha/Carvoeira (CSE)",
+      "tipo": "bruta",
+      "local": "Campus Trindade UFSC - Próximo ao CSE (UTM E 744.603,39 / N 6.944.647,90)"
+    },
+    {
+      "id": "3",
+      "nome": "Ponto 3 - Encontro Córrego Carvoeira/Rio do Meio (CTC)",
+      "tipo": "bruta",
+      "local": "Campus Trindade UFSC - Próximo ao CTC (UTM E 744.892,57 / N 6.944.650,45)"
+    },
+    {
+      "id": "4",
+      "nome": "Ponto 4 - Encontro Córrego Arquitetura/Rio do Meio (ARQ)",
+      "tipo": "bruta",
+      "local": "Campus Trindade UFSC - Próximo à Arquitetura (UTM E 744.818,12 / N 6.944.411,88)"
+    },
+    {
+      "id": "5",
+      "nome": "Ponto 5 - Encontro Córrego do Bosque/Rio do Meio (Bosque)",
+      "tipo": "bruta",
+      "local": "Campus Trindade UFSC - Próximo ao Bosque (UTM E 744.741,05 / N 6.944.225,92)"
+    },
+    {
+      "id": "6",
+      "nome": "Ponto 6 - Entrada do Rio do Meio (CDB / Setor 4)",
+      "tipo": "bruta",
+      "local": "Campus Trindade UFSC - Entrada CDB / Setor 4 (UTM E 744.780,47 / N 6.943.928,57)"
+    },
+    {
+      "id": "7",
+      "nome": "Ponto 7 - Saída do Rio do Meio (Setor 1 / Prefeitura)",
+      "tipo": "bruta",
+      "local": "Campus Trindade UFSC - Saída Setor 1 / Prefeitura (UTM E 745.253,90 / N 6.944.995,77)"
+    },
+    {
+      "id": "8",
+      "nome": "ETE Corporate Park - Entrada do Wetland Aerado (P1)",
+      "tipo": "residuaria",
+      "local": "Rod. SC-401, nº 8600 - Santo Antônio de Lisboa, Florianópolis/SC"
+    },
+    {
+      "id": "9",
+      "nome": "ETE Corporate Park - Saída do Wetland Aerado (P2)",
+      "tipo": "residuaria",
+      "local": "Rod. SC-401, nº 8600 - Santo Antônio de Lisboa, Florianópolis/SC"
+    }
+  ],
+  "analises": [
+    {
+      "id": "1",
+      "pontoId": "1",
+      "data": "2023-03-29",
+      "ph": 6.55,
+      "turbidez": 9.89,
+      "cloro_residual": null,
+      "coliformes_totais": 7000,
+      "coliformes_termotolerantes": 4600,
+      "observacao": "Relatório Técnico 004/2023/UFSC (QMC Saneamento, Protocolo 689.2023_SP_4_1, 16h56, nublado). IQA: 20 (Péssima). pH e turbidez conformes à CONAMA 357/2005 Classe 2; coliformes termotolerantes acima do limite legal.",
+      "responsavel": {
+        "nome": "Laís Cristina Rozone de Souza",
+        "atuacao": "Engenheira Sanitarista e Ambiental",
+        "orgao": "UFSC - Laboratório LIMA"
+      }
+    },
+    {
+      "id": "2",
+      "pontoId": "2",
+      "data": "2023-03-29",
+      "ph": 6.49,
+      "turbidez": 5.46,
+      "cloro_residual": null,
+      "coliformes_totais": 9400,
+      "coliformes_termotolerantes": 6300,
+      "observacao": "Relatório Técnico 004/2023/UFSC (QMC Saneamento, Protocolo 689.2023_SP_3_1, 16h43, nublado). IQA: 19 (Péssima). Maior contagem de coliformes termotolerantes da campanha.",
+      "responsavel": {
+        "nome": "Laís Cristina Rozone de Souza",
+        "atuacao": "Engenheira Sanitarista e Ambiental",
+        "orgao": "UFSC - Laboratório LIMA"
+      }
+    },
+    {
+      "id": "3",
+      "pontoId": "3",
+      "data": "2023-03-29",
+      "ph": 6.45,
+      "turbidez": 17.09,
+      "cloro_residual": null,
+      "coliformes_totais": 6300,
+      "coliformes_termotolerantes": 3900,
+      "observacao": "Relatório Técnico 004/2023/UFSC (QMC Saneamento, Protocolo 689.2023_SP_2_1, 16h30, nublado). IQA: 20 (Péssima). pH e turbidez conformes; coliformes termotolerantes em desacordo com a CONAMA 357/2005.",
+      "responsavel": {
+        "nome": "Laís Cristina Rozone de Souza",
+        "atuacao": "Engenheira Sanitarista e Ambiental",
+        "orgao": "UFSC - Laboratório LIMA"
+      }
+    },
+    {
+      "id": "4",
+      "pontoId": "4",
+      "data": "2023-03-29",
+      "ph": 6.47,
+      "turbidez": 13.37,
+      "cloro_residual": null,
+      "coliformes_totais": 6300,
+      "coliformes_termotolerantes": 4300,
+      "observacao": "Relatório Técnico 004/2023/UFSC (QMC Saneamento, Protocolo 689.2023_SP_7_1, 17h53, chuva). IQA: 19 (Péssima). Elevada carga de sólidos totais (1.509,3 mg/L) associada à chuva; coliformes termotolerantes acima do limite.",
+      "responsavel": {
+        "nome": "Laís Cristina Rozone de Souza",
+        "atuacao": "Engenheira Sanitarista e Ambiental",
+        "orgao": "UFSC - Laboratório LIMA"
+      }
+    },
+    {
+      "id": "5",
+      "pontoId": "5",
+      "data": "2023-03-29",
+      "ph": 6.56,
+      "turbidez": 18.32,
+      "cloro_residual": null,
+      "coliformes_totais": 8400,
+      "coliformes_termotolerantes": 5800,
+      "observacao": "Relatório Técnico 004/2023/UFSC (QMC Saneamento, Protocolo 689.2023_SP_5_1, 17h14, ensolarado). IQA: 18 (Péssima). Menor IQA registrado na campanha; coliformes termotolerantes acima do padrão legal.",
+      "responsavel": {
+        "nome": "Laís Cristina Rozone de Souza",
+        "atuacao": "Engenheira Sanitarista e Ambiental",
+        "orgao": "UFSC - Laboratório LIMA"
+      }
+    },
+    {
+      "id": "6",
+      "pontoId": "6",
+      "data": "2023-03-29",
+      "ph": 6.49,
+      "turbidez": 38.41,
+      "cloro_residual": null,
+      "coliformes_totais": 3300,
+      "coliformes_termotolerantes": 1700,
+      "observacao": "Relatório Técnico 004/2023/UFSC (QMC Saneamento, Protocolo 689.2023_SP_6_1, 17h35, chuva). IQA: 23 (Péssima). Maior turbidez registrada devido à precipitação; coliformes termotolerantes acima do limite.",
+      "responsavel": {
+        "nome": "Laís Cristina Rozone de Souza",
+        "atuacao": "Engenheira Sanitarista e Ambiental",
+        "orgao": "UFSC - Laboratório LIMA"
+      }
+    },
+    {
+      "id": "7",
+      "pontoId": "7",
+      "data": "2023-03-29",
+      "ph": 6.55,
+      "turbidez": 11.73,
+      "cloro_residual": null,
+      "coliformes_totais": 5800,
+      "coliformes_termotolerantes": 3100,
+      "observacao": "Relatório Técnico 004/2023/UFSC (QMC Saneamento, Protocolo 689.2023_SP_1_1, 16h10, ensolarado). IQA: 22 (Péssima). Saída do Rio do Meio no campus; pH e turbidez conformes, coliformes termotolerantes inconformes.",
+      "responsavel": {
+        "nome": "Laís Cristina Rozone de Souza",
+        "atuacao": "Engenheira Sanitarista e Ambiental",
+        "orgao": "UFSC - Laboratório LIMA"
+      }
+    },
+    {
+      "id": "8",
+      "pontoId": "8",
+      "data": "2026-11-12",
+      "ph": 7.66,
+      "turbidez": null,
+      "cloro_residual": null,
+      "coliformes_totais": 2419.6,
+      "coliformes_termotolerantes": 2419.6,
+      "observacao": "Relatório Qualidade de Águas II (LIMA/UFSC, 10h) - Entrada do wetland aerado (efluente do SBR). DBO5,20: 311 mg/L; DQO: 1.076,3 mg/L; SST: 250 mg/L; coliformes totais e E. coli > 2.419,6 NMP/100 mL. pH conforme à CONAMA 430/2011.",
+      "responsavel": {
+        "nome": "Rafael Silva",
+        "atuacao": "Engenheiro Sanitarista e Ambiental",
+        "orgao": "UFSC - Laboratório LIMA"
+      }
+    },
+    {
+      "id": "9",
+      "pontoId": "9",
+      "data": "2026-11-12",
+      "ph": 7.68,
+      "turbidez": null,
+      "cloro_residual": null,
+      "coliformes_totais": 2419.6,
+      "coliformes_termotolerantes": 2419.6,
+      "observacao": "Relatório Qualidade de Águas II (LIMA/UFSC, 10h) - Saída do wetland aerado antes da cloração. Remoção de 98,5% de DBO (4,8 mg/L), 96,3% de DQO (39,9 mg/L) e 99,2% de N-amoniacal (1,15 mg/L); E. coli > 2.419,6 NMP/100 mL antes da desinfecção. pH conforme à CONAMA 430/2011.",
+      "responsavel": {
+        "nome": "Rafael Silva",
+        "atuacao": "Engenheiro Sanitarista e Ambiental",
+        "orgao": "UFSC - Laboratório LIMA"
+      }
+    },
+    {
+      "id": "10",
+      "pontoId": "3",
+      "data": "2025-11-10",
+      "ph": 7.14,
+      "turbidez": 18.2,
+      "cloro_residual": null,
+      "coliformes_totais": 2419.6,
+      "coliformes_termotolerantes": 2419.6,
+      "observacao": "Amostragem Nov/2025 (ENS7006 - LIMA/UFSC). Temp: 21,2 °C; Condutividade: 290 µS/cm; Cor Aparente: 204 uH; Cor Verdadeira: 138 uH (> 75 uH); Acidez: 22 mg CaCO3/L; Cloretos: 27,99 mg/L. Coliformes no limite máximo da Tabela Colilert sem diluição (≥ 2.419,6 NMP/100 mL).",
+      "responsavel": {
+        "nome": "Rafael Silva",
+        "atuacao": "Engenheiro Sanitarista e Ambiental",
+        "orgao": "UFSC - Laboratório LIMA"
+      }
+    },
+    {
+      "id": "11",
+      "pontoId": "4",
+      "data": "2025-11-10",
+      "ph": 8.09,
+      "turbidez": 7.21,
+      "cloro_residual": null,
+      "coliformes_totais": 100,
+      "coliformes_termotolerantes": 0,
+      "observacao": "Amostragem Nov/2025 (ENS7006 - LIMA/UFSC). Temp: 16 °C (amostra refrigerada 24h); Condutividade: 263 µS/cm; Cor Aparente: 78 uH; Cor Verdadeira: 106 uH (> 75 uH); Dureza: 46 mg/L; Alcalinidade: 68 mg/L; ST: 104 mg/L. pH, turbidez e coliformes termotolerantes conformes à CONAMA 357/2005 Classe 2.",
+      "responsavel": {
+        "nome": "Rafael Silva",
+        "atuacao": "Engenheiro Sanitarista e Ambiental",
+        "orgao": "UFSC - Laboratório LIMA"
+      }
+    },
+    {
+      "id": "12",
+      "pontoId": "5",
+      "data": "2025-11-10",
+      "ph": 7.8,
+      "turbidez": 9.29,
+      "cloro_residual": null,
+      "coliformes_totais": null,
+      "coliformes_termotolerantes": 2419.6,
+      "observacao": "Amostragem Nov/2025 (ENS7006 - LIMA/UFSC). Temp: 20,7 °C; Condutividade: 273 µS/cm; Cor Aparente: 75 uH; Cor Verdadeira: 72 uH (≤ 75 uH); Dureza: 2,5 mg/L; Alcalinidade: 3,7 mg/L (água muito mole). Melhora frente a 2023, porém coliformes termotolerantes ainda acima do limite CONAMA 357/2005.",
+      "responsavel": {
+        "nome": "Rafael Silva",
+        "atuacao": "Engenheiro Sanitarista e Ambiental",
+        "orgao": "UFSC - Laboratório LIMA"
+      }
+    },
+    {
+      "id": "13",
+      "pontoId": "7",
+      "data": "2025-11-10",
+      "ph": 6.89,
+      "turbidez": 7.2,
+      "cloro_residual": null,
+      "coliformes_totais": 2419.6,
+      "coliformes_termotolerantes": 2419.6,
+      "observacao": "Amostragem de 10/11/2025 às 14h30 (ENS7006 - LIMA/UFSC, tempo quente, sem chuva). Temp: 22,1 °C; Condutividade: 234 µS/cm; Cor Aparente: 81 uH; Cor Verdadeira: 101 uH; Cloretos: 56 mg/L. pH e turbidez conformes; coliformes totais e termotolerantes > 2.419,6 NMP/100 mL.",
+      "responsavel": {
+        "nome": "Rafael Silva",
+        "atuacao": "Engenheiro Sanitarista e Ambiental",
+        "orgao": "UFSC - Laboratório LIMA"
+      }
+    }
+  ]
+}
