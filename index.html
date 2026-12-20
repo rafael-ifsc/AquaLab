@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#16212b">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0B6E99">
   <meta name="description" content="AquaLab - PWA Mobile-First para registro, validação e relatório técnico de análises de qualidade da água.">
   <title>AquaLab - Vigilância da Qualidade da Água</title>
 
@@ -11,66 +11,62 @@
   <link rel="icon" type="image/png" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="./styles.css">
 </head>
-<body class="d-flex flex-column min-vh-100">
+<body class="app-body">
 
-  <nav class="navbar navbar-expand-md navbar-dark navbar-aqualab sticky-top no-print">
-    <div class="container">
-      <a class="marca" href="#analises">
-        <span class="marca-simbolo"><i class="bi bi-droplet"></i></span>
+  <a href="#conteudo" class="visually-hidden-focusable btn btn-sm btn-primary m-2 no-print">Pular para o conteúdo</a>
+
+  <!-- Header compacto -->
+  <header class="app-topo no-print">
+    <div class="container d-flex align-items-center justify-content-between gap-2">
+      <a class="marca" href="#analises" aria-label="AquaLab - início">
+        <span class="marca-simbolo" aria-hidden="true"><i class="bi bi-droplet-half"></i></span>
         <span>
           <span class="marca-nome">AquaLab</span>
           <span class="marca-sub">Vigilância da qualidade da água</span>
         </span>
       </a>
-
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNavegacao" aria-controls="menuNavegacao" aria-expanded="false" aria-label="Alternar navegação">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-
-      <div class="collapse navbar-collapse" id="menuNavegacao">
-        <ul class="navbar-nav ms-auto align-items-md-center gap-md-1 pt-2 pt-md-0">
-          <li class="nav-item"><a class="nav-link" href="#analises" data-nav="analises">Análises</a></li>
-          <li class="nav-item"><a class="nav-link" href="#formulario" data-nav="formulario">Nova análise</a></li>
-          <li class="nav-item"><a class="nav-link" href="#relatorio" data-nav="relatorio">Relatório técnico</a></li>
-          <li class="nav-item ms-md-3 mt-2 mt-md-0">
-            <button id="btn-conta-usuario" type="button" class="btn btn-sm btn-conta" data-bs-toggle="modal" data-bs-target="#modal-conta">
-              <i class="bi bi-person me-1"></i><span id="label-conta-usuario">Entrar</span>
-            </button>
-          </li>
-          <li class="nav-item ms-md-1 mt-2 mt-md-0">
-            <button id="btn-instalar-pwa" type="button" class="btn btn-sm btn-light d-none">Instalar app</button>
-          </li>
-        </ul>
+      <div class="d-flex align-items-center gap-2">
+        <button id="btn-instalar-pwa" type="button" class="btn btn-sm btn-light d-none">Instalar app</button>
+        <button id="btn-conta-usuario" type="button" class="btn btn-sm btn-conta" data-bs-toggle="modal" data-bs-target="#modal-conta">
+          <i class="bi bi-person" aria-hidden="true"></i>
+          <span id="label-conta-usuario">Entrar</span>
+        </button>
       </div>
     </div>
-  </nav>
+  </header>
 
+  <!-- Banner de modo offline (mantido) -->
   <div id="aviso-offline" class="alert alert-warning rounded-0 mb-0 py-2 text-center small d-none no-print" role="alert">
-    <i class="bi bi-wifi-off me-1"></i>
+    <i class="bi bi-wifi-off me-1" aria-hidden="true"></i>
     Sem conexão: exibindo os últimos dados salvos. Cadastros, edições e exclusões exigem a API.
   </div>
 
-  <main class="container py-4 flex-grow-1">
+  <main id="conteudo" class="container app-main flex-grow-1">
 
-    <div id="feedback-global" class="no-print" aria-live="polite"></div>
+    <div id="feedback-global" class="no-print mt-3" aria-live="polite"></div>
 
+    <!-- ========== VISÃO: ANÁLISES ========== -->
     <section id="secao-analises" class="secao-spa">
-      <div class="cabecalho-pagina d-flex flex-wrap justify-content-between align-items-end gap-3">
+      <div class="cabecalho-pagina d-flex flex-wrap justify-content-between align-items-end gap-2">
         <div>
           <div class="sobretitulo">Portaria GM/MS 888/2021 · CONAMA 357/2005 · CONAMA 430/2011</div>
           <h1 class="titulo-pagina">Registro de análises</h1>
         </div>
         <div class="d-flex gap-2">
           <button id="btn-recarregar" type="button" class="btn btn-outline-secondary btn-sm" aria-label="Atualizar dados">
-            <i class="bi bi-arrow-clockwise"></i>
+            <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
           </button>
           <div class="btn-group btn-group-sm">
-            <button id="btn-ir-nova-analise" type="button" class="btn btn-primary">Nova análise</button>
+            <button id="btn-ir-nova-analise" type="button" class="btn btn-primary">
+              <i class="bi bi-plus-circle me-1" aria-hidden="true"></i>Nova
+            </button>
             <button type="button" class="btn btn-primary dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Mais opções de cadastro">
               <span class="visually-hidden">Opções</span>
             </button>
@@ -82,18 +78,19 @@
         </div>
       </div>
 
-      <div class="leituras">
-        <div class="leitura">
-          <div class="leitura-rotulo">Amostras coletadas</div>
-          <div id="kpi-total" class="leitura-valor">0</div>
+      <!-- KPIs -->
+      <div class="kpis" role="group" aria-label="Resumo das análises">
+        <div class="kpi">
+          <span class="kpi-rotulo">Total</span>
+          <span id="kpi-total" class="kpi-valor">0</span>
         </div>
-        <div class="leitura leitura-ok">
-          <div class="leitura-rotulo">Conformes</div>
-          <div id="kpi-conformes" class="leitura-valor">0</div>
+        <div class="kpi kpi-conforme">
+          <span class="kpi-rotulo">Conformes</span>
+          <span id="kpi-conformes" class="kpi-valor">0</span>
         </div>
-        <div class="leitura leitura-nok">
-          <div class="leitura-rotulo">Fora do padrão</div>
-          <div id="kpi-inconformes" class="leitura-valor">0</div>
+        <div class="kpi kpi-nao-conforme">
+          <span class="kpi-rotulo">Não conformes</span>
+          <span id="kpi-inconformes" class="kpi-valor">0</span>
         </div>
       </div>
 
@@ -102,15 +99,25 @@
         <div class="p-3 small text-secondary">Carregando pontos de coleta...</div>
       </div>
 
+      <!-- Busca e filtros -->
       <h2 class="rotulo-secao">Histórico de coletas</h2>
-      <div class="barra-filtros">
-        <div class="flex-grow-1" style="min-width: 200px;">
-          <label for="filtro-ponto" class="form-label">Ponto</label>
+      <div class="barra-filtros" role="search">
+        <div class="campo-filtro campo-filtro-grande">
+          <label for="filtro-ponto" class="form-label">Ponto de coleta</label>
           <select id="filtro-ponto" class="form-select form-select-sm">
             <option value="">Todos os pontos</option>
           </select>
         </div>
-        <div style="min-width: 170px;">
+        <div class="campo-filtro">
+          <label for="filtro-tipo" class="form-label">Tipo de água</label>
+          <select id="filtro-tipo" class="form-select form-select-sm">
+            <option value="todos">Todos os tipos</option>
+            <option value="tratada">Tratada</option>
+            <option value="bruta">Bruta</option>
+            <option value="residuaria">Residuária</option>
+          </select>
+        </div>
+        <div class="campo-filtro">
           <label for="filtro-status" class="form-label">Situação</label>
           <select id="filtro-status" class="form-select form-select-sm">
             <option value="todas">Todas</option>
@@ -118,10 +125,11 @@
             <option value="inconforme">Fora do padrão</option>
           </select>
         </div>
-        <button id="btn-limpar-filtros" type="button" class="btn btn-outline-secondary btn-sm">Limpar filtros</button>
+        <button id="btn-limpar-filtros" type="button" class="btn btn-outline-secondary btn-sm">Limpar</button>
       </div>
 
-      <div id="lista-analises" class="d-flex flex-column gap-2">
+      <!-- Cards de análise (renderizados por app.js) -->
+      <div id="lista-analises" class="d-flex flex-column gap-3">
         <div class="vazio">
           <div class="spinner-border spinner-border-sm me-2" role="status"></div>
           Carregando análises...
@@ -129,6 +137,7 @@
       </div>
     </section>
 
+    <!-- ========== VISÃO: NOVA ANÁLISE (wizard 3 etapas) ========== -->
     <section id="secao-formulario" class="secao-spa d-none">
       <div class="cabecalho-pagina d-flex flex-wrap justify-content-between align-items-end gap-2">
         <div>
@@ -138,12 +147,24 @@
         <span id="badge-modo-http" class="tag-http">POST · Fetch API</span>
       </div>
 
+      <!-- Indicador de progresso -->
+      <div id="progresso-etapas" class="progresso-etapas mb-3">
+        <div class="d-flex justify-content-between small mb-1">
+          <span id="rotulo-etapa" class="fw-semibold">Etapa 1 de 3</span>
+          <span id="nome-etapa" class="text-secondary">Identificação</span>
+        </div>
+        <div class="progress" role="progressbar" aria-label="Progresso do cadastro" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1">
+          <div id="barra-etapas" class="progress-bar" style="width: 33.33%"></div>
+        </div>
+      </div>
+
       <div class="row g-4">
         <div class="col-12 col-lg-8">
           <form id="form-analise" class="folha" novalidate>
             <input type="hidden" id="analise-id" value="">
 
-            <fieldset class="folha-bloco">
+            <!-- Etapa 1 · Identificação -->
+            <fieldset class="etapa folha-bloco" data-etapa="1">
               <legend>1 · Identificação da amostra</legend>
               <div class="row g-3">
                 <div class="col-12 col-md-8">
@@ -154,11 +175,15 @@
                   <select id="campo-ponto" class="form-select" required>
                     <option value="">Selecione um ponto...</option>
                   </select>
+                  <div class="invalid-feedback">Selecione o ponto de coleta.</div>
                 </div>
 
                 <div class="col-12 col-md-4">
                   <label for="campo-data" class="form-label">Data da coleta <span class="obrigatorio">*</span></label>
-                  <input type="date" id="campo-data" class="form-control" required>
+                  <div class="input-com-acao">
+                    <input type="date" id="campo-data" class="form-control" required>
+                    <button id="btn-usar-agora" type="button" class="btn btn-outline-secondary btn-sm">Usar agora</button>
+                  </div>
                 </div>
 
                 <div id="box-novo-local" class="col-12 d-none">
@@ -194,65 +219,95 @@
               </div>
             </fieldset>
 
-            <fieldset class="folha-bloco">
-              <legend>2 · Resultados laboratoriais</legend>
+            <!-- Etapa 2 · Parâmetros (campos dinâmicos por tipo de água) -->
+            <fieldset class="etapa folha-bloco" data-etapa="2">
+              <legend>2 · Parâmetros laboratoriais</legend>
               <div class="row g-3">
                 <div class="col-6 col-md-4">
                   <label for="campo-ph" class="form-label">pH <span class="unidade">0-14</span> <span class="obrigatorio">*</span></label>
-                  <input type="number" id="campo-ph" class="form-control" step="0.01" min="0" max="14" placeholder="7.20" required>
+                  <input type="number" id="campo-ph" class="form-control" inputmode="decimal" step="0.01" min="0" max="14" placeholder="7,20" required aria-describedby="erro-ph dica-ph">
+                  <div id="dica-ph" class="form-text"></div>
+                  <div id="erro-ph" class="invalid-feedback"></div>
                 </div>
 
                 <div class="col-6 col-md-4">
                   <label for="campo-turbidez" class="form-label">
                     Turbidez <span id="unidade-turbidez" class="unidade">(uT)</span> <span id="obr-turbidez" class="obrigatorio">*</span>
                   </label>
-                  <input type="number" id="campo-turbidez" class="form-control" step="0.01" min="0" placeholder="1.20">
+                  <input type="number" id="campo-turbidez" class="form-control" inputmode="decimal" step="0.01" min="0" placeholder="1,20" aria-describedby="erro-turbidez dica-turbidez">
                   <div id="dica-turbidez" class="form-text"></div>
+                  <div id="erro-turbidez" class="invalid-feedback"></div>
                 </div>
 
                 <div class="col-12 col-md-4">
                   <label for="campo-cloro" class="form-label">
                     Cloro residual livre <span class="unidade">mg/L</span> <span id="obr-cloro" class="obrigatorio">*</span>
                   </label>
-                  <input type="number" id="campo-cloro" class="form-control" step="0.05" min="0" placeholder="1.00">
+                  <input type="number" id="campo-cloro" class="form-control" inputmode="decimal" step="0.05" min="0" placeholder="1,00" aria-describedby="erro-cloro dica-cloro">
                   <div id="dica-cloro" class="form-text"></div>
+                  <div id="erro-cloro" class="invalid-feedback"></div>
                 </div>
 
                 <div class="col-12 col-sm-6">
                   <label for="campo-coliformes-totais" class="form-label">
                     Coliformes totais <span class="unidade">NMP/100 mL</span> <span id="obr-coliformes-totais" class="obrigatorio">*</span>
                   </label>
-                  <input type="number" id="campo-coliformes-totais" class="form-control" step="0.1" min="0" placeholder="0">
+                  <input type="number" id="campo-coliformes-totais" class="form-control" inputmode="decimal" step="0.1" min="0" placeholder="0" aria-describedby="erro-coliformes-totais dica-coliformes-totais">
                   <div id="dica-coliformes-totais" class="form-text"></div>
+                  <div id="erro-coliformes-totais" class="invalid-feedback"></div>
                 </div>
 
                 <div class="col-12 col-sm-6">
                   <label for="campo-coliformes-termo" class="form-label">
                     Coliformes termotolerantes <span class="unidade">NMP/100 mL</span> <span id="obr-coliformes-termo" class="obrigatorio">*</span>
                   </label>
-                  <input type="number" id="campo-coliformes-termo" class="form-control" step="0.1" min="0" placeholder="0">
+                  <input type="number" id="campo-coliformes-termo" class="form-control" inputmode="decimal" step="0.1" min="0" placeholder="0" aria-describedby="erro-coliformes-termo dica-coliformes-termo">
                   <div id="dica-coliformes-termo" class="form-text"></div>
+                  <div id="erro-coliformes-termo" class="invalid-feedback"></div>
                 </div>
               </div>
 
-              <div id="previa-validacao"></div>
+              <div id="previa-validacao" aria-live="polite"></div>
             </fieldset>
 
-            <fieldset class="folha-bloco">
-              <legend>3 · Observações de campo</legend>
-              <label for="campo-observacao" class="visually-hidden">Observação / Parecer Técnico</label>
-              <textarea id="campo-observacao" class="form-control" rows="3" placeholder="Condições da coleta, chuvas nas últimas 24 h, aspecto da amostra, ações recomendadas..."></textarea>
+            <!-- Etapa 3 · Revisão e parecer -->
+            <fieldset class="etapa folha-bloco" data-etapa="3">
+              <legend>3 · Revisão e parecer</legend>
+
+              <dl id="resumo-revisao" class="resumo-revisao">
+                <div><dt>Ponto</dt><dd id="revisao-ponto">-</dd></div>
+                <div><dt>Data</dt><dd id="revisao-data">-</dd></div>
+                <div><dt>Tipo de água</dt><dd id="revisao-tipo">-</dd></div>
+                <div><dt>Parâmetros</dt><dd id="revisao-parametros">-</dd></div>
+              </dl>
+
+              <div id="parecer-revisao" class="previa" aria-live="polite">
+                Preencha as etapas anteriores para ver o parecer automático.
+              </div>
+
+              <div class="mt-3">
+                <label for="campo-observacao" class="form-label">Observações de campo</label>
+                <textarea id="campo-observacao" class="form-control" rows="3" placeholder="Condições da coleta, chuvas nas últimas 24 h, aspecto da amostra, ações recomendadas..."></textarea>
+              </div>
             </fieldset>
 
+            <!-- Rodapé fixo: navegação do wizard + salvar -->
             <div class="folha-rodape">
-              <button id="btn-salvar-analise" type="submit" class="btn btn-primary">Salvar Análise</button>
-              <button id="btn-cancelar-form" type="button" class="btn btn-outline-secondary">Cancelar</button>
+              <button id="btn-etapa-anterior" type="button" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Voltar
+              </button>
+              <button id="btn-etapa-proxima" type="button" class="btn btn-primary">
+                Próximo<i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+              </button>
+              <button id="btn-salvar-analise" type="submit" class="btn btn-primary">Salvar análise</button>
+              <button id="btn-cancelar-form" type="button" class="btn btn-link text-secondary">Cancelar</button>
             </div>
           </form>
         </div>
 
+        <!-- Painel de normas (limites aplicáveis ao ponto) -->
         <div class="col-12 col-lg-4">
-          <aside class="painel-norma">
+          <aside class="painel-norma" aria-label="Valores máximos permitidos">
             <div class="painel-norma-topo">
               <div class="rotulo-secao mb-0">Valores máximos permitidos</div>
             </div>
@@ -264,19 +319,21 @@
       </div>
     </section>
 
+    <!-- ========== VISÃO: RELATÓRIO (pré-visualização + impressão) ========== -->
     <section id="secao-relatorio" class="secao-spa d-none">
-      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 no-print">
+      <div class="barra-relatorio d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 no-print">
         <div class="d-flex flex-wrap align-items-center gap-2">
           <button id="btn-voltar-analises" type="button" class="btn btn-outline-secondary btn-sm">
-            <i class="bi bi-arrow-left me-1"></i>Análises
+            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Análises
           </button>
-          <select id="seletor-relatorio" class="form-select form-select-sm" style="width: auto; min-width: 240px;" aria-label="Selecionar análise para o relatório">
+          <label for="seletor-relatorio" class="visually-hidden">Selecionar análise para o relatório</label>
+          <select id="seletor-relatorio" class="form-select form-select-sm seletor-relatorio">
             <option value="">Selecione uma análise...</option>
           </select>
         </div>
 
         <button id="btn-imprimir-relatorio" type="button" class="btn btn-primary btn-sm">
-          <i class="bi bi-printer me-1"></i>Imprimir / PDF
+          <i class="bi bi-printer me-1" aria-hidden="true"></i>Imprimir / PDF
         </button>
       </div>
 
@@ -286,6 +343,7 @@
     </section>
   </main>
 
+  <!-- Modal de conta (mantido) -->
   <div class="modal fade no-print" id="modal-conta" tabindex="-1" aria-labelledby="titulo-modal-conta" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
@@ -322,17 +380,17 @@
               <form id="form-login" novalidate>
                 <div class="mb-3">
                   <label for="login-email" class="form-label">E-mail</label>
-                  <input type="email" id="login-email" class="form-control form-control-sm" placeholder="nome@orgao.gov.br" required>
+                  <input type="email" id="login-email" class="form-control" placeholder="nome@orgao.gov.br" required>
                 </div>
                 <div class="mb-3">
                   <label for="login-senha" class="form-label">Senha</label>
-                  <input type="password" id="login-senha" class="form-control form-control-sm" required>
+                  <input type="password" id="login-senha" class="form-control" required>
                 </div>
                 <div class="form-text mb-3">
                   Demonstração: rafael@aqualab.sc.gov.br / 123456
                 </div>
                 <div class="d-grid">
-                  <button id="btn-entrar-conta" type="submit" class="btn btn-primary btn-sm">Entrar</button>
+                  <button id="btn-entrar-conta" type="submit" class="btn btn-primary">Entrar</button>
                 </div>
               </form>
             </div>
@@ -341,12 +399,12 @@
               <form id="form-cadastro-conta" novalidate>
                 <div class="mb-2">
                   <label for="conta-nome" class="form-label">Nome completo</label>
-                  <input type="text" id="conta-nome" class="form-control form-control-sm" placeholder="Ex.: Maria Oliveira" required>
+                  <input type="text" id="conta-nome" class="form-control" placeholder="Ex.: Maria Oliveira" required>
                 </div>
 
                 <div class="mb-2">
                   <label for="conta-atuacao" class="form-label">Atuação / cargo</label>
-                  <select id="conta-atuacao" class="form-select form-select-sm" required>
+                  <select id="conta-atuacao" class="form-select" required>
                     <option value="">Selecione...</option>
                     <option value="Fiscal Sanitário">Fiscal Sanitário</option>
                     <option value="Técnico em Saneamento">Técnico em Saneamento</option>
@@ -356,12 +414,12 @@
                     <option value="Químico">Químico</option>
                     <option value="Outro">Outro...</option>
                   </select>
-                  <input type="text" id="conta-atuacao-outro" class="form-control form-control-sm mt-2 d-none" placeholder="Informe sua atuação">
+                  <input type="text" id="conta-atuacao-outro" class="form-control mt-2 d-none" placeholder="Informe sua atuação">
                 </div>
 
                 <div class="mb-2">
                   <label for="conta-orgao" class="form-label">Órgão / instituição</label>
-                  <select id="conta-orgao" class="form-select form-select-sm" required>
+                  <select id="conta-orgao" class="form-select" required>
                     <option value="">Selecione...</option>
                     <option value="Vigilância Sanitária Municipal">Vigilância Sanitária Municipal</option>
                     <option value="Vigilância Sanitária Estadual (DIVS/SC)">Vigilância Sanitária Estadual (DIVS/SC)</option>
@@ -372,22 +430,22 @@
                     <option value="Prefeitura Municipal">Prefeitura Municipal</option>
                     <option value="Outro">Outro...</option>
                   </select>
-                  <input type="text" id="conta-orgao-outro" class="form-control form-control-sm mt-2 d-none" placeholder="Informe o órgão ou instituição">
+                  <input type="text" id="conta-orgao-outro" class="form-control mt-2 d-none" placeholder="Informe o órgão ou instituição">
                 </div>
 
                 <div class="row g-2 mb-3">
                   <div class="col-12 col-sm-7">
                     <label for="conta-email" class="form-label">E-mail (login)</label>
-                    <input type="email" id="conta-email" class="form-control form-control-sm" placeholder="nome@orgao.gov.br" required>
+                    <input type="email" id="conta-email" class="form-control" placeholder="nome@orgao.gov.br" required>
                   </div>
                   <div class="col-12 col-sm-5">
                     <label for="conta-senha" class="form-label">Senha</label>
-                    <input type="password" id="conta-senha" class="form-control form-control-sm" minlength="4" placeholder="mín. 4 caracteres" required>
+                    <input type="password" id="conta-senha" class="form-control" minlength="4" placeholder="mín. 4 caracteres" required>
                   </div>
                 </div>
 
                 <div class="d-grid">
-                  <button id="btn-criar-conta" type="submit" class="btn btn-primary btn-sm">Criar conta e entrar</button>
+                  <button id="btn-criar-conta" type="submit" class="btn btn-primary">Criar conta e entrar</button>
                 </div>
               </form>
             </div>
@@ -396,6 +454,27 @@
       </div>
     </div>
   </div>
+
+  <!-- Bottom nav fixa (oculta na impressão) -->
+  <nav class="barra-inferior no-print" aria-label="Navegação principal">
+    <ul class="nav nav-fill">
+      <li class="nav-item">
+        <a class="nav-link" href="#analises" data-nav="analises">
+          <i class="bi bi-clipboard" aria-hidden="true"></i><span>Análises</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#formulario" data-nav="formulario">
+          <i class="bi bi-plus-circle" aria-hidden="true"></i><span>Nova</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#relatorio" data-nav="relatorio">
+          <i class="bi bi-file-earmark-text" aria-hidden="true"></i><span>Relatório</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
 
   <footer class="rodape no-print">
     <div class="container d-flex flex-wrap justify-content-between gap-2">
@@ -409,4 +488,3 @@
   <script src="./app.js"></script>
 </body>
 </html>
-
